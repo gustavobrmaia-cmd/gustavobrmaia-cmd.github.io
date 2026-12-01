@@ -18,6 +18,7 @@
       <nav>
         <a href="#features">Features</a>
         <a href="#validation">Validation</a>
+        <a href="#performance">Performance</a>
         <a href="#screenshots">Screenshots</a>
         <a href="contact.html">Contact</a>
       </nav>
@@ -31,8 +32,8 @@
       <p class="lead">PhyAero simulates aircraft from their geometry with published aerodynamic methods, and shows its
         numbers: every claim is checked by automated tests and a public validation report, including where the model is
         still inaccurate.</p>
-      <a class="btn" href="#validation">See the validation</a>
-      <a class="btn ghost" href="contact.html">Contact</a>
+      <a class="btn" href="play/index.html">Play in your browser</a>
+      <a class="btn ghost" href="#validation">See the validation</a>
     </div>
   </div>
 
@@ -77,6 +78,50 @@
       </table>
       <p class="sub" style="margin-top:18px">Validation protocols were fixed before the comparisons were run, and
         results were not tuned towards the expected values.</p>
+    </div>
+  </section>
+
+  <section id="play">
+    <div class="wrap">
+      <h2>Fly it before you buy it</h2>
+      <p class="sub">The trainer demo from the package, running in your browser (desktop, keyboard). Take off from the
+        runway, fly over the terrain, try a stall. Press <b>H</b> in the demo for the keys. The browser build runs on one
+        thread and has no engine sound; the Unity package has both.</p>
+      <a class="btn" href="play/index.html">Open the browser demo</a>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="wrap">
+      <h2>Don't take our word for it</h2>
+      <p class="sub">The <b>Validation Lab</b> window (Tools &gt; PhyAero &gt; Validation Lab) runs the same physics code that
+        ships in your game against published theory, on your own machine, in a few seconds. Every result shows the model
+        value, the reference value, the source and the pass limit, with charts.</p>
+      <div class="grid">
+        <div class="card"><h3>21 checks</h3><p>U.S. Standard Atmosphere 1976, Prandtl lifting-line theory (3 aspect ratios),
+          McCormick ground effect, energy conservation, integrator order of accuracy.</p></div>
+        <div class="card"><h3>Nothing tuned</h3><p>Reference values are fixed by the cited sources. The same suite runs as
+          an automated test before every release.</p></div>
+        <div class="card"><h3>Share the result</h3><p>"Copy results as text" puts the full report on your clipboard, ready
+          for a forum post or a bug report.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="performance">
+    <div class="wrap">
+      <h2>Many aircraft, one physics step</h2>
+      <p class="sub">Add one <b>AeroWorld</b> component: every aircraft is computed in parallel (bit-identical to computing
+        them one by one) and distant aircraft use a lighter level of detail. Complete aircraft — lifting-line wings,
+        propeller and landing gear — measured in the Unity Editor on a 6-core Ryzen 5 4500:</p>
+      <table>
+        <tr><th>Aircraft</th><th>One by one</th><th>Parallel</th><th>Parallel + level of detail</th></tr>
+        <tr><td>8</td><td>1.92 ms</td><td>0.55 ms</td><td>0.41 ms</td></tr>
+        <tr><td>32</td><td>8.40 ms</td><td>1.81 ms</td><td>0.90 ms</td></tr>
+        <tr><td>64</td><td>14.89 ms</td><td>2.74 ms</td><td class="ok">1.03 ms</td></tr>
+      </table>
+      <p class="sub" style="margin-top:18px">Run the same benchmark on your machine: Tools &gt; PhyAero &gt; Run Multi-Aircraft
+        Benchmark. PhysX time is not included.</p>
     </div>
   </section>
 
