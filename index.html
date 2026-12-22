@@ -7,7 +7,10 @@
   <meta name="description" content="PhyAero is a flight physics engine for Unity built on published aerodynamic methods, with automated tests and a public validation report.">
   <meta property="og:title" content="PhyAero — Validated flight physics for Unity">
   <meta property="og:description" content="Lifting-line aerodynamics, propellers, engines, landing gear and 6-DOF flight, checked against theory and real data.">
-  <meta property="og:image" content="assets/social.png">
+  <meta property="og:image" content="https://gustavobrmaia-cmd.github.io/assets/social.jpg">
+  <meta property="og:url" content="https://gustavobrmaia-cmd.github.io/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -16,11 +19,12 @@
     <div class="wrap">
       <a class="brand" href="index.html"><img src="assets/logo.png" alt="PhyAero logo">PhyAero</a>
       <nav>
+        <a href="#aircraft">Aircraft</a>
         <a href="#features">Features</a>
         <a href="#validation">Validation</a>
-        <a href="#performance">Performance</a>
         <a href="#screenshots">Screenshots</a>
         <a href="contact.html">Contact</a>
+        <a class="nav-play" href="play/index.html">Play</a>
       </nav>
     </div>
   </header>
@@ -37,6 +41,24 @@
     </div>
   </div>
 
+  <section id="aircraft">
+    <div class="wrap">
+      <h2>Eight aircraft, one physics engine</h2>
+      <p class="sub">Every aircraft in the pack is computed from its geometry, engine and mass. Fly any of them in the
+        browser: keys <b>1&ndash;8</b>, or <b>Shift</b> + number to start in the air, already trimmed.</p>
+      <div class="fleet">
+        <figure><img src="assets/pack_1.jpg" alt="Blue and white low-wing trainer on the apron" loading="lazy"><figcaption><b>Trainer</b>120 kW piston. Forgiving: start here.</figcaption></figure>
+        <figure><img src="assets/pack_2.jpg" alt="Yellow high-wing taildragger on the apron" loading="lazy"><figcaption><b>Sport taildragger</b>Light and lively, busy feet on take-off.</figcaption></figure>
+        <figure><img src="assets/pack_3.jpg" alt="Light twin in flight over farmland" loading="lazy"><figcaption><b>Light twin</b>Pull one engine to idle and feel the yaw.</figcaption></figure>
+        <figure><img src="assets/pack_4.jpg" alt="Orange and white jet trainer in flight" loading="lazy"><figcaption><b>Jet trainer</b>15 kN turbojet with real spool-up lag.</figcaption></figure>
+        <figure><img src="assets/pack_5.jpg" alt="Glider in flight" loading="lazy"><figcaption><b>Glider</b>15 m span. Find the best glide speed.</figcaption></figure>
+        <figure><img src="assets/pack_6.jpg" alt="Small electric UAV" loading="lazy"><figcaption><b>Electric UAV</b>25 kg, 3 m span, motor and battery.</figcaption></figure>
+        <figure><img src="assets/pack_7.jpg" alt="Red light helicopter" loading="lazy"><figcaption><b>Helicopter</b>Hover it, then try an autorotation.</figcaption></figure>
+        <figure><img src="assets/pack_8.jpg" alt="Tiltrotor in airplane mode" loading="lazy"><figcaption><b>Tiltrotor</b>Vertical take-off, then convert to airplane mode.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <section id="features">
     <div class="wrap">
       <h2>What it does</h2>
@@ -50,16 +72,18 @@
         <div class="card"><h3>Helicopters and VTOL</h3><p>Blade-element rotors with flapping, vortex-ring and ground-effect
           inflow, tail rotor, governed turboshaft with autorotation, and a tiltrotor that converts from hover to airplane
           mode.</p></div>
-        <div class="card"><h3>Aircraft pack</h3><p>Eight ready-to-fly aircraft: trainer, taildragger, twin, jet, glider,
-          UAV, helicopter and tiltrotor. Switch between them in the demo with keys 1&ndash;8.</p></div>
+        <div class="card"><h3>Wind and turbulence <span class="new">1.0.1</span></h3><p>Boundary-layer wind and continuous
+          Dryden turbulence after MIL-F-8785C. Every aircraft flies through its own gusts.</p></div>
+        <div class="card"><h3>Trimmed starts <span class="new">1.0.1</span></h3><p>One call places an aircraft in steady level
+          flight at any speed: attitude, controls and throttle are solved, and the engines are already at power.</p></div>
         <div class="card"><h3>Ground handling</h3><p>Spring-damper landing gear with brakes, nose-wheel steering and
           robust hard-landing behaviour. Fuel tanks with moving centre of mass.</p></div>
         <div class="card"><h3>Editor tools</h3><p>New Aircraft Wizard, automatic configuration checks with suggested
           fixes, performance window (stall speed, trim, climb, stability), JSON import and export.</p></div>
-        <div class="card"><h3>Modern Unity</h3><p>Unity 6, URP samples, works without domain reload, zero compiler
-          warnings, allocation-free physics step.</p></div>
-        <div class="card"><h3>Demo included</h3><p>Airfield with terrain, eight aircraft, flight HUD, four camera
-          modes and procedural engine and rotor sound — all generated by code, no third-party assets.</p></div>
+        <div class="card"><h3>Modern Unity</h3><p>Unity 6 with Built-in, URP and (from 1.0.1) HDRP sample scenes. Works
+          without domain reload; the physics step allocates no memory.</p></div>
+        <div class="card"><h3>Demo included</h3><p>Airfield with farmland, lake and mountains, flight HUD, four camera
+          modes, engine and rotor sound. All generated by code, no third-party assets.</p></div>
       </div>
     </div>
   </section>
@@ -75,28 +99,26 @@
         <tr><td>Energy drift of a lift-only glide (20 s)</td><td>3 × 10<sup>-11</sup></td><td class="ok">within criteria</td></tr>
         <tr><td>Integrator order of accuracy (RK4)</td><td>4.1 observed</td><td class="ok">within criteria</td></tr>
         <tr><td>Real light aircraft: wing maximum lift (untrimmed stall speed, diagnostic)</td><td>−1.3 %</td><td class="ok">diagnostic</td></tr>
-        <tr><td>Real light aircraft: stall speed, flaps 30°</td><td>+8.5 %</td><td class="ok">within criteria</td></tr>
-        <tr><td>Real light aircraft: cruise speed</td><td>+12 %</td><td class="ok">within criteria</td></tr>
-        <tr><td>Real light aircraft: stall speed, flaps up (trimmed)</td><td>+13.7 %</td><td class="warn">not yet</td></tr>
+        <tr><td>Real light aircraft: stall speed, flaps up (trimmed)</td><td>+6.0 %</td><td class="ok">within criteria</td></tr>
+        <tr><td>Real light aircraft: stall speed, flaps 30°</td><td>+6.1 %</td><td class="ok">within criteria</td></tr>
+        <tr><td>Real light aircraft: cruise speed</td><td>+12.3 %</td><td class="ok">within criteria</td></tr>
         <tr><td>Full-scale propeller (NACA Report 640): power coefficient / zero-thrust advance ratio</td><td>3–6 % / within 1 %</td><td class="ok">within criteria</td></tr>
         <tr><td>Helicopter hover: figure of merit / autorotation descent</td><td>0.74 / 6.8 m/s at 51 kt</td><td class="ok">typical values</td></tr>
-        <tr><td>Real light aircraft: maximum rate of climb</td><td>+14.9 %</td><td class="ok">within criteria (at the limit)</td></tr>
-        <tr><td>Real light aircraft: take-off ground roll</td><td>−29 %</td><td class="warn">not yet</td></tr>
+        <tr><td>Real light aircraft: maximum rate of climb</td><td>+16.2 % (limit 15 %)</td><td class="warn">not yet</td></tr>
+        <tr><td>Real light aircraft: take-off ground roll</td><td>−29.5 %</td><td class="warn">not yet</td></tr>
         <tr><td>114 measured model propellers: peak efficiency</td><td>+0.05 bias (low-Re preset)</td><td class="warn">documented</td></tr>
       </table>
-      <p class="sub" style="margin-top:18px">Validation protocols were fixed before the comparisons were run, and
-        results were not tuned towards the expected values.</p>
+      <p class="sub" style="margin-top:18px">Values of version 1.0.1. Validation protocols were fixed before the
+        comparisons were run, and results were not tuned towards the expected values.</p>
     </div>
   </section>
 
-  <section id="play">
+  <section id="play" class="play-band">
     <div class="wrap">
       <h2>Fly it before you buy it</h2>
-      <p class="sub">The aircraft pack demo from the package, running in your browser (desktop, keyboard). Keys
-        <b>1&ndash;8</b> switch between a trainer, taildragger, twin, jet, glider, UAV, helicopter and tiltrotor
-        (<b>Shift</b> + number starts in the air). Hover the helicopter, try an autorotation, convert the tiltrotor to
-        airplane mode. Press <b>H</b> for the keys. The browser build runs on one thread and has no engine sound; the
-        Unity package has both.</p>
+      <p class="sub">The aircraft pack demo from the package, running in your browser (desktop, keyboard). Press
+        <b>H</b> for the keys and <b>G</b> to change the wind. The browser build runs on one thread and has no engine
+        sound; the Unity package has both.</p>
       <a class="btn" href="play/index.html">Open the browser demo</a>
     </div>
   </section>
@@ -142,15 +164,13 @@
       <h2>Screenshots</h2>
       <p class="sub">Captured from the included demo scenes in Unity (URP), unedited.</p>
       <div class="gallery">
+        <figure class="wide"><img src="assets/00_airfield.jpg" alt="Demo airfield with mountains behind" loading="lazy"><figcaption>Demo airfield</figcaption></figure>
         <figure><img src="assets/02_takeoff_roll.jpg" alt="Take-off roll, chase camera" loading="lazy"><figcaption>Take-off roll</figcaption></figure>
         <figure><img src="assets/03_liftoff.jpg" alt="Lift-off seen from the side" loading="lazy"><figcaption>Lift-off</figcaption></figure>
-        <figure><img src="assets/04_climbing_turn.jpg" alt="Climbing turn over the terrain" loading="lazy"><figcaption>Climbing turn — control surfaces move with the simulation</figcaption></figure>
-        <figure><img src="assets/07_glider.jpg" alt="Glider in flight" loading="lazy"><figcaption>Reference glider</figcaption></figure>
-        <figure><img src="assets/08_helicopter.jpg" alt="Light helicopter on the helipad, rotor turning" loading="lazy"><figcaption>Light helicopter on the pad</figcaption></figure>
-        <figure><img src="assets/09_tiltrotor.jpg" alt="Tiltrotor in airplane mode" loading="lazy"><figcaption>Tiltrotor in airplane mode</figcaption></figure>
-        <figure><img src="assets/10_jet.jpg" alt="Jet trainer in flight" loading="lazy"><figcaption>Jet trainer from the aircraft pack</figcaption></figure>
-        <figure><img src="assets/00_airfield.jpg" alt="Demo airfield overview" loading="lazy"><figcaption>Demo airfield</figcaption></figure>
         <figure><img src="assets/01_runway.jpg" alt="Trainer on the runway" loading="lazy"><figcaption>Reference trainer</figcaption></figure>
+        <figure><img src="assets/07_glider.jpg" alt="Glider in flight" loading="lazy"><figcaption>Reference glider</figcaption></figure>
+        <figure><img src="assets/08_helicopter.jpg" alt="Light helicopter hovering beside the hangars" loading="lazy"><figcaption>Helicopter in the hover</figcaption></figure>
+        <figure><img src="assets/09_tiltrotor.jpg" alt="Tiltrotor during conversion" loading="lazy"><figcaption>Tiltrotor in conversion</figcaption></figure>
       </div>
     </div>
   </section>
